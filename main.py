@@ -4,6 +4,7 @@ Writes the one-line entry (LINE) to entry.txt in the output dir.
 """
 import os
 
+# The entry line: exactly one line, 200 chars, under the 280-char limit.
 LINE = "I'd spend $70 on a train ticket to bring my mom to my city and the last $30 on flour, eggs and scallions — because every hard thing in my life got easier after she said, 'Eat first. Then we solve it.'"
 
 
