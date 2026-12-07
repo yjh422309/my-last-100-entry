@@ -1,6 +1,8 @@
 """make.fun entry: What You'd Do With Your Last $100.
 
 Writes the one-line entry (LINE) to entry.txt in the output dir.
+The entry is a single sentence; it is written verbatim, with no
+trailing newline added, so the file content is exactly the line.
 """
 import os
 
@@ -11,9 +13,12 @@ LINE = "I'd spend $70 on a train ticket to bring my mom to my city and the last 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Return the written path so callers can confirm the entry landed.
+    return path
 
 
 if __name__ == "__main__":
-    main()
+    print(main())
